@@ -1,0 +1,20 @@
+
+version: 2
+
+sources:
+  - name: raw
+    schema: public
+    description: Raw source data for CloudDesk SaaS.
+
+    tables:
+      - name: accounts
+        description: One row per business account.
+
+      - name: subscriptions
+        description: One row per subscription.
+
+      - name: users
+        description: One row per user.
+
+      - name: tickets
+        description: One row per support ticket.

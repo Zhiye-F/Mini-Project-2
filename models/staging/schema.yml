@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_accounts
+    description: Cleaned business account records.
+
+  - name: stg_users
+    description: Cleaned user records from the raw users table.
+
+  - name: stg_tickets
+    description: Cleaned support tickets with standardized status and timestamps.
+
+  - name: stg_subscriptions
+    description: Cleaned subscription records used for historical tracking.
+
+    columns:
+      - name: subscription_id
+        description: Unique identifier of each subscription.
+
+        tests:
+          # Test 7: Duplicate subscription IDs would prevent
+          # the snapshot from tracking each subscription reliably.
+          - unique
+
+      - name: updated_at
+        description: Timestamp of the latest subscription update.
+
+        tests:
+          # Test 8: Missing timestamps would prevent the
+          # timestamp-based snapshot from detecting changes reliably.
+          - not_null

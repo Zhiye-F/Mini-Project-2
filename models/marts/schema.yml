@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: dim_account
+    description: One row per CloudDesk business account.
+
+    columns:
+      - name: account_id
+        description: Unique identifier of each business account.
+
+        tests:
+          # Test 1: Duplicate account IDs could multiply
+          # ticket records during joins and inflate ticket counts.
+          - unique
+
+          # Test 2: Missing account IDs would prevent tickets
+          # from being linked to their corresponding accounts.
+          - not_null
+
+      - name: company_name
+        description: Name of the business customer.
+
+      - name: industry
+        description: Customer industry, with missing values labeled Unknown.
+
+      - name: region
+        description: Geographic region of the account.
+
+      - name: signup_date
+        description: Date when the account was registered.
+
+
+  - name: fct_tickets
+    description: One row per support ticket with resolution metrics.
+
+    columns:
+      - name: ticket_id
+        description: Unique identifier of each support ticket.
+
+        tests:
+          # Test 3: Duplicate ticket IDs would inflate
+          # support volume and distort workload reporting.
+          - unique
+
+          # Test 4: Missing ticket IDs would make individual
+          # tickets impossible to identify and track.
+          - not_null
+
+      - name: account_id
+        description: Account associated with the support ticket.
+
+        tests:
+          # Test 6: Invalid account references would prevent
+          # tickets from being assigned to the correct customers.
+          - relationships:
+              to: ref('dim_account')
+              field: account_id
+
+      - name: ticket_status
+        description: Standardized status of a support ticket.
+
+        tests:
+          # Test 5: Unexpected statuses would distort
+          # ticket status reporting and operational KPIs.
+          - accepted_values:
+              values: ['open', 'closed', 'resolved']
+
+      - name: ticket_count
+        description: Additive measure equal to one per ticket.
+
+      - name: closed_flag
+        description: Equals one when a closing timestamp exists.
+
+      - name: resolution_hours
+        description: Elapsed hours between opening and closing a ticket.

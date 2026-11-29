@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: int_ticket_details
+    description: >
+      Combines support tickets with business account information.
+      A left join preserves all tickets even if account information
+      is unavailable. The intended grain is one row per ticket.
