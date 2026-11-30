@@ -6,6 +6,12 @@ models:
 
   - name: stg_users
     description: Cleaned user records from the raw users table.
+    columns:
+    - name: role
+      description: standardized role for users
+      tests:
+      - accepted_values:
+            values: ['admin', 'member', 'viewer']
 
   - name: stg_tickets
     description: Cleaned support tickets with standardized status and timestamps.
